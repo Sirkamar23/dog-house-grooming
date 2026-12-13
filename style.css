@@ -130,6 +130,8 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; margin: 0 0 .5em;
 .filter-btn.active { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
 
 .tag { font-family: var(--font-body); font-size: .75rem; font-weight: 700; color: var(--orange); background: rgba(241, 119, 32, .12); padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+.service-card-featured { background: rgba(241, 119, 32, .06); }
+.service-card-featured .service-name { color: var(--blue-deep); }
 .tag-blue { color: var(--blue-deep); background: rgba(0, 167, 225, .12); }
 
 /* Compact service menu: icon · name + description · chevron */
