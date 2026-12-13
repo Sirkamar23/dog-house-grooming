@@ -40,7 +40,7 @@
         <a href="tel:+18187664269" class="btn btn-outline nav-cta">Call Us</a>
       </nav>
       <a href="tel:+18187664269" class="btn btn-outline header-cta">Call Us</a>
-      <a href="appointment.html" class="btn btn-orange header-book">Request Appointment</a>
+      <a href="appointment.html" class="btn btn-orange header-book">Book a Visit</a>
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
         <span></span><span></span><span></span>
       </button>
@@ -50,7 +50,7 @@
     <section class="page-hero page-hero-compact">
       <div class="container">
         <h1>Pricing</h1>
-        <p class="lead">Starting prices for dogs, cats and birds.</p>
+        <p class="lead">Starting prices for dogs, cats and birds, plus tax.</p>
       </div>
     </section>
 
@@ -58,38 +58,36 @@
     <section class="pricing" id="pricing">
       <div class="container">
         <div class="price-grid">
-          <div class="price-card" id="bath">
-            <h3>Regular Bath</h3>
-            <ul class="price-list">
-              <li><span>Small</span><b>$45+</b></li>
-              <li><span>Medium</span><b>$65+</b></li>
-              <li><span>Large <small>(short hair)</small></span><b>$75+</b></li>
-              <li><span>X-Large <small>(short hair)</small></span><b>$85+</b></li>
-              <li><span>Cats</span><b>$65+</b></li>
-            </ul>
-          </div>
-
-          <div class="price-card" id="grooming">
-            <h3>Full Grooming</h3>
-            <ul class="price-list">
-              <li><span>Small</span><b>$65+</b></li>
-              <li><span>Medium</span><b>$75+</b></li>
-              <li><span>Large</span><b>$85+</b></li>
-              <li><span>X-Large</span><b>$125+</b></li>
-              <li><span>Cats</span><b>$95+</b></li>
-            </ul>
+          <div class="price-card price-card-wide" id="bath">
+            <h3 id="grooming">Bath &amp; Grooming</h3>
+            <table class="price-table">
+              <thead>
+                <tr><th scope="col">Pet Size</th><th scope="col">Regular Bath</th><th scope="col">Full Grooming</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Small</th><td>$45</td><td>$65</td></tr>
+                <tr><th scope="row">Medium</th><td>$65</td><td>$75</td></tr>
+                <tr><th scope="row">Large</th><td>$75</td><td>$85</td></tr>
+                <tr><th scope="row">X-Large</th><td>$85</td><td>$125</td></tr>
+                <tr><th scope="row">Cats</th><td>$65</td><td>$95</td></tr>
+              </tbody>
+            </table>
+            <dl class="price-includes-list">
+              <div><dt>Regular Bath</dt><dd>Bath, nails and ear cleaning.</dd></div>
+              <div><dt>Full Grooming</dt><dd>Haircut, bath, nails, ear cleaning and anal gland cleaning.</dd></div>
+            </dl>
           </div>
 
           <div class="price-card" id="add-ons">
             <h3>Additional Services</h3>
             <ul class="price-list">
               <li><span>Nail trimming</span><b>$15</b></li>
-              <li><span>De-shedding</span><b>Half of bath</b></li>
+              <li><span>De-shedding <small>(by size)</small></span><b>$23–$43</b></li>
               <li><span>Flea shampoo</span><b>$12</b></li>
               <li><span>Oatmeal shampoo</span><b>$12</b></li>
               <li><span>Medicated or special shampoo</span><b>$15</b></li>
-              <li><span>De-matting</span><b>$25+</b></li>
-              <li><span>De-skunking</span><b>$45+</b></li>
+              <li><span>De-matting</span><b>$25</b></li>
+              <li><span>De-skunking</span><b>$45</b></li>
               <li><span>Eye &amp; ear cleaning</span><b>Included</b></li>
             </ul>
           </div>
@@ -105,21 +103,18 @@
 
           <div class="price-card price-card-spa" id="day-spa">
             <h3>Day Spa <b class="spa-price">+$20</b></h3>
-            <p class="spa-sub">Add $20 to any service. Includes:</p>
+            <p class="spa-sub">Upgrade to the Day Spa for $20 more. Includes:</p>
             <ul class="spa-list">
-              <li>Special shampoo and conditioner <small>(hypoallergenic, flea, oatmeal or natural scents)</small></li>
+              <li>Full grooming</li>
               <li>Teeth brushing</li>
-              <li>Nail filing</li>
-              <li>Bandana or bow</li>
-              <li>A treat</li>
+              <li>Oatmeal or medicated shampoo</li>
+              <li>Bow or bandana</li>
+              <li>A free treat</li>
             </ul>
           </div>
         </div>
 
-        <p class="pricing-note">All prices are starting prices. The final price depends on breed, coat condition and temperament.</p>
-        <div class="pricing-cta">
-          <a href="tel:+18187664269" class="btn btn-blue">Questions? Call (818) 766-4269</a>
-        </div>
+        <p class="pricing-note">All prices are starting prices, plus tax. The final price depends on breed, coat condition and temperament.</p>
       </div>
     </section>
   </main>
@@ -127,12 +122,19 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <img src="images/logo-white.png" alt="Dog House Grooming logo" class="footer-logo" width="200" height="179" loading="lazy">
-      <div class="footer-info">
-        <p><a href="tel:+18187664269">(818) 766-4269</a> · Call to book</p>
-        <p>5744 Lankershim Blvd, North Hollywood, CA 91601</p>
-        <p>Monday – Saturday: Opens at 9:30 AM · Sunday: Closed</p>
-        <p class="footer-note">Afternoon hours vary. Please call ahead if visiting after 3 PM.</p>
+      <a href="index.html" class="footer-brand" aria-label="Dog House Grooming home">
+        <img src="images/logo-white.png" alt="Dog House Grooming logo" class="footer-logo" width="108" height="97" loading="lazy">
+      </a>
+      <div class="footer-col">
+        <h2 class="footer-heading">Contact</h2>
+        <a href="tel:+18187664269" class="footer-link footer-phone">(818) 766-4269</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=5744+Lankershim+Blvd,+North+Hollywood,+CA+91601" class="footer-link" target="_blank" rel="noopener">5744 Lankershim Blvd<br>North Hollywood, CA 91601</a>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-heading">Hours</h2>
+        <p>Monday – Saturday: Opens at 9:30 AM</p>
+        <p>Sunday: Closed</p>
+        <p class="footer-note">Please call ahead if visiting after 3 PM.</p>
       </div>
     </div>
     <p class="copyright">© 2026 Dog House Grooming</p>
@@ -146,7 +148,7 @@
     </a>
     <a href="appointment.html" class="float-btn book" aria-label="Request an appointment">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM7 12h5v5H7z"/></svg>
-      Book
+      Request
     </a>
   </div>
 
