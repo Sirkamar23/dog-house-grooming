@@ -52,7 +52,7 @@
   function onScroll() {
     const y = window.scrollY;
     header.classList.toggle("scrolled", y > 10);
-    floatCta.classList.toggle("visible", y > (hero ? hero.offsetHeight * 0.6 : 150));
+    if (floatCta) floatCta.classList.toggle("visible", y > (hero ? hero.offsetHeight * 0.6 : 150));
 
     let current = -1;
     sections.forEach((s, i) => {
@@ -164,9 +164,182 @@
     });
   }
 
+  // ---------- Appointment request form (appointment page) ----------
+  const bookingForm = document.getElementById("booking-form");
+  if (bookingForm) initBookingForm();
+
+  function initBookingForm() {
+    const submitBtn = document.getElementById("booking-submit");
+    const errorBox = document.getElementById("form-error");
+    const success = document.getElementById("booking-success");
+    const datePicker = initDatePicker();
+
+    function showError(html) {
+      errorBox.innerHTML = html;
+      errorBox.hidden = false;
+      errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.hidden = true;
+      bookingForm.classList.add("was-validated");
+      if (!bookingForm.checkValidity()) {
+        bookingForm.reportValidity();
+        datePicker.validate();
+        return;
+      }
+      if (!datePicker.validate()) {
+        datePicker.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      try {
+        const res = await fetch(bookingForm.action, {
+          method: "POST",
+          body: new FormData(bookingForm),
+          headers: { Accept: "application/json" },
+        });
+        if (!res.ok) throw new Error("Formspree responded " + res.status);
+        bookingForm.hidden = true;
+        success.hidden = false;
+        success.focus();
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (err) {
+        showError('Sorry, something went wrong sending your request. Please try again, or call us at <a href="tel:+18187664269">(818) 766-4269</a>.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Request Appointment";
+      }
+    });
+  }
+
+  // Calendar for the preferred date: past days and Sundays (we're closed) can't be picked.
+  // Without JavaScript the plain date input in the HTML is used instead.
+  function initDatePicker() {
+    const wrap = document.getElementById("date-field");
+    const input = document.getElementById("preferred_date");
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+    // Dates are handled as UTC midnights so the visitor's own time zone never shifts a day;
+    // "today" is today in Los Angeles.
+    const todayIso = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
+    const toDate = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+    const toIso = (dt) => dt.toISOString().slice(0, 10);
+    const today = toDate(todayIso);
+    const isBookable = (dt) => dt >= today && dt.getUTCDay() !== 0;
+
+    input.type = "hidden";
+    input.removeAttribute("required");
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "date-trigger";
+    trigger.id = "date-trigger";
+    trigger.setAttribute("aria-haspopup", "dialog");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-labelledby", "date-label date-trigger");
+    trigger.innerHTML = '<span class="date-text">Select a date</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14z"/></svg>';
+    document.querySelector('label[for="preferred_date"]').htmlFor = "date-trigger";
+    const err = document.createElement("small");
+    err.className = "field-error";
+    err.id = "date-error";
+    err.hidden = true;
+    err.textContent = "Please choose a date.";
+    const pop = document.createElement("div");
+    pop.className = "date-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", "Choose a date");
+    pop.hidden = true;
+    wrap.append(trigger, pop, err);
+
+    let selected = null;
+    let view = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+    const firstMonth = view.getTime();
+
+    function render() {
+      const y = view.getUTCFullYear(), m = view.getUTCMonth();
+      const start = new Date(Date.UTC(y, m, 1)).getUTCDay();
+      const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      let cells = "";
+      for (let i = 0; i < start; i++) cells += "<span></span>";
+      for (let d = 1; d <= days; d++) {
+        const dt = new Date(Date.UTC(y, m, d));
+        const iso = toIso(dt);
+        const ok = isBookable(dt);
+        const cls = [iso === todayIso ? "is-today" : "", selected === iso ? "is-selected" : ""].join(" ").trim();
+        cells += `<button type="button" data-iso="${iso}"${cls ? ` class="${cls}"` : ""}${ok ? "" : " disabled"} aria-label="${DAYS[dt.getUTCDay()]}, ${MONTHS[m]} ${d}${ok ? "" : dt.getUTCDay() === 0 ? ", closed" : ", unavailable"}"${selected === iso ? ' aria-pressed="true"' : ""}>${d}</button>`;
+      }
+      pop.innerHTML = `
+        <div class="dp-head">
+          <button type="button" class="dp-nav" data-step="-1" aria-label="Previous month"${view.getTime() <= firstMonth ? " disabled" : ""}>‹</button>
+          <strong>${MONTHS[m]} ${y}</strong>
+          <button type="button" class="dp-nav" data-step="1" aria-label="Next month">›</button>
+        </div>
+        <div class="dp-grid dp-week" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+        <div class="dp-grid">${cells}</div>`;
+    }
+
+    function open() {
+      if (selected) { const s = toDate(selected); view = new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth(), 1)); }
+      render();
+      pop.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+      (pop.querySelector(".is-selected") || pop.querySelector(".dp-grid button:not([disabled])") || pop.querySelector(".dp-nav[data-step='1']")).focus();
+    }
+    function close(focusTrigger) {
+      pop.hidden = true;
+      trigger.setAttribute("aria-expanded", "false");
+      if (focusTrigger) trigger.focus();
+    }
+    function choose(iso) {
+      selected = iso;
+      const dt = toDate(iso);
+      const label = `${DAYS[dt.getUTCDay()]}, ${MONTHS[dt.getUTCMonth()]} ${dt.getUTCDate()}, ${dt.getUTCFullYear()}`;
+      input.value = label;
+      trigger.querySelector(".date-text").textContent = label;
+      trigger.classList.add("has-value");
+      validate();
+      close(true);
+    }
+    function validate() {
+      const ok = !!selected;
+      err.hidden = ok;
+      trigger.classList.toggle("is-invalid", !ok);
+      if (ok) trigger.removeAttribute("aria-describedby"); else trigger.setAttribute("aria-describedby", "date-error");
+      return ok;
+    }
+
+    trigger.addEventListener("click", () => (pop.hidden ? open() : close(false)));
+    pop.addEventListener("click", (e) => {
+      const nav = e.target.closest(".dp-nav");
+      if (nav) {
+        view = new Date(Date.UTC(view.getUTCFullYear(), view.getUTCMonth() + Number(nav.dataset.step), 1));
+        render();
+        pop.querySelector(`.dp-nav[data-step="${nav.dataset.step}"]:not([disabled])`)?.focus();
+        return;
+      }
+      const day = e.target.closest("button[data-iso]");
+      if (day && !day.disabled) choose(day.dataset.iso);
+    });
+    document.addEventListener("click", (e) => {
+      // composedPath() still includes the calendar even after a click re-draws it,
+      // so tapping the month arrows doesn't count as a click outside.
+      if (!pop.hidden && !e.composedPath().includes(wrap)) close(false);
+    });
+    pop.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); close(true); }
+    });
+
+    return { validate, focus: () => { trigger.focus(); trigger.scrollIntoView({ behavior: "smooth", block: "center" }); } };
+  }
+
   // ---------- Open now / Closed now (Los Angeles time, home page) ----------
-  const OPEN_MIN = 10 * 60;  // 10:00 AM
-  const CLOSE_MIN = 17 * 60; // 5:00 PM
+  const OPEN_MIN = 9 * 60 + 30; // 9:30 AM
+  const CALL_AHEAD_MIN = 15 * 60; // 3:00 PM: afternoon hours depend on appointments
+  const END_OF_DAY_MIN = 19 * 60; // 7:00 PM: after this, show Closed until the next opening
+  const CLOSED_DAY = 0;      // Sunday
   const badge = document.getElementById("status-badge");
   if (!badge) return;
   const statusTime = document.getElementById("status-time");
@@ -182,16 +355,21 @@
 
   function updateStatus() {
     const { day, minutes } = laNow();
-    const open = minutes >= OPEN_MIN && minutes < CLOSE_MIN;
-    badge.textContent = open ? "Open now" : "Closed now";
+    const inHours = day !== CLOSED_DAY && minutes >= OPEN_MIN && minutes < END_OF_DAY_MIN;
+    const callAhead = inHours && minutes >= CALL_AHEAD_MIN;
+    const open = inHours && !callAhead;
+    badge.textContent = open ? "Open now" : callAhead ? "Call ahead" : "Closed now";
     badge.classList.toggle("open", open);
-    badge.classList.toggle("closed", !open);
-    if (open) statusTime.textContent = "Closes at 5:00 PM today";
-    else if (minutes < OPEN_MIN) statusTime.textContent = "Opens today at 10:00 AM";
-    else statusTime.textContent = "Opens tomorrow at 10:00 AM";
+    badge.classList.toggle("call-ahead", callAhead);
+    badge.classList.toggle("closed", !inHours);
+    if (open) statusTime.textContent = "Afternoon hours vary. Please call ahead if visiting after 3 PM.";
+    else if (callAhead) statusTime.textContent = "Afternoon hours vary. Please call ahead";
+    else if (day === CLOSED_DAY || (day === 6 && minutes >= END_OF_DAY_MIN)) statusTime.textContent = "Opens Monday at 9:30 AM";
+    else if (minutes < OPEN_MIN) statusTime.textContent = "Opens today at 9:30 AM";
+    else statusTime.textContent = "Opens tomorrow at 9:30 AM";
 
     document.querySelectorAll("#hours-table tr").forEach((tr) => {
-      tr.classList.toggle("today", Number(tr.dataset.day) === day);
+      tr.classList.toggle("today", (tr.dataset.days || "").split(" ").map(Number).includes(day));
     });
   }
   updateStatus();

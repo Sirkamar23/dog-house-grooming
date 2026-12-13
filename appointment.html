@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request an Appointment | Dog House Grooming, North Hollywood</title>
+  <meta name="description" content="Request a grooming appointment for your dog, cat or bird at Dog House Grooming in North Hollywood. Pick a day and time window and we'll call you to confirm.">
+  <meta name="theme-color" content="#0474BA">
+  <link rel="icon" type="image/png" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Request an Appointment | Dog House Grooming">
+  <meta property="og:description" content="Dog, cat &amp; bird grooming in North Hollywood. Request a time and we'll call you to confirm.">
+  <meta property="og:image" content="images/gallery/yorkie-blue-bandana-2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="appointment-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Dog House Grooming home">
+        <img src="images/icon.png" alt="Dog House Grooming logo: a paw print inside a house" width="44" height="49">
+        <span class="brand-text">Dog House<small>Grooming</small></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        <a href="index.html#services">Services</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Hours &amp; Contact</a>
+        <a href="tel:+18187664269" class="btn btn-outline nav-cta">Call Us</a>
+      </nav>
+      <a href="tel:+18187664269" class="btn btn-outline header-cta">Call Us</a>
+      <a href="appointment.html" class="btn btn-orange header-book" aria-current="page">Request Appointment</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero page-hero-compact">
+      <div class="container">
+        <h1>Request an Appointment</h1>
+        <p class="lead">Tell us about your pet and when you'd like to come in.</p>
+      </div>
+    </section>
+
+    <section class="booking">
+      <div class="container">
+        <div class="booking-card">
+          <form class="booking-form" id="booking-form" action="https://formspree.io/f/xkjbrwkp" method="POST">
+            <input type="hidden" name="_subject" value="New appointment request – Dog House Grooming">
+            <!-- Spam trap: real visitors never see or fill this -->
+            <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="req-key"><span class="req" aria-hidden="true">*</span> Required</p>
+
+            <fieldset>
+              <legend>About you</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="owner_name">Your name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="owner_name" name="owner_name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone <span class="req" aria-hidden="true">*</span></label>
+                  <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="(818) 555-0123" required>
+                </div>
+                <div class="field">
+                  <label for="email">Email <span class="optional">(optional)</span></label>
+                  <input type="email" id="email" name="email" autocomplete="email">
+                </div>
+                <div class="field">
+                  <span class="field-label" id="client-label">New or returning?</span>
+                  <div class="choices cols-2" role="radiogroup" aria-labelledby="client-label">
+                    <label class="choice"><input type="radio" name="client_type" value="New client" checked><span>New</span></label>
+                    <label class="choice"><input type="radio" name="client_type" value="Returning client"><span>Returning</span></label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>About your pet</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <span class="field-label" id="pet-type-label">Pet type <span class="req" aria-hidden="true">*</span></span>
+                  <div class="choices cols-3" role="radiogroup" aria-labelledby="pet-type-label" aria-required="true">
+                    <label class="choice"><input type="radio" name="pet_type" value="Dog" required><span>Dog</span></label>
+                    <label class="choice"><input type="radio" name="pet_type" value="Cat" required><span>Cat</span></label>
+                    <label class="choice"><input type="radio" name="pet_type" value="Bird" required><span>Bird</span></label>
+                  </div>
+                </div>
+                <div class="field">
+                  <span class="field-label" id="size-label">Size</span>
+                  <div class="choices cols-4" role="radiogroup" aria-labelledby="size-label">
+                    <label class="choice"><input type="radio" name="size" value="Small"><span>S</span></label>
+                    <label class="choice"><input type="radio" name="size" value="Medium"><span>M</span></label>
+                    <label class="choice"><input type="radio" name="size" value="Large"><span>L</span></label>
+                    <label class="choice"><input type="radio" name="size" value="XL"><span>XL</span></label>
+                  </div>
+                </div>
+                <div class="field field-full">
+                  <label for="service">Service</label>
+                  <select id="service" name="service">
+                    <option value="" disabled selected>Select a service</option>
+                    <option value="Bath">Bath</option>
+                    <option value="Full Groom">Full Groom</option>
+                    <option value="Nails">Nails</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>When works for you?</legend>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="preferred_date" id="date-label">Preferred date <span class="req" aria-hidden="true">*</span></label>
+                  <div class="date-field" id="date-field">
+                    <input type="date" id="preferred_date" name="preferred_date" required>
+                  </div>
+                  <small class="hint">Monday – Saturday. Closed Sunday.</small>
+                </div>
+                <div class="field">
+                  <span class="field-label" id="time-label">Preferred time</span>
+                  <div class="choices cols-3" role="radiogroup" aria-labelledby="time-label">
+                    <label class="choice"><input type="radio" name="time_window" value="Morning (9:30 AM–12 PM)" checked><span>Morning<small>9:30&nbsp;AM–12&nbsp;PM</small></span></label>
+                    <label class="choice"><input type="radio" name="time_window" value="Midday (12 PM–3 PM)"><span>Midday<small>12&nbsp;PM–3&nbsp;PM</small></span></label>
+                    <label class="choice"><input type="radio" name="time_window" value="Afternoon (after 3 PM)"><span>Afternoon<small>After 3&nbsp;PM</small></span></label>
+                  </div>
+                  <small class="hint">Afternoon appointments are subject to availability.</small>
+                </div>
+                <div class="field field-full">
+                  <label for="notes">Notes <span class="optional">(optional)</span></label>
+                  <textarea id="notes" name="notes" rows="3" placeholder="Coat condition, temperament, special requests…"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-orange btn-lg btn-block" id="booking-submit">Request Appointment</button>
+            <p class="form-note">Our team will contact you to confirm your appointment.</p>
+          </form>
+
+          <div class="booking-success" id="booking-success" role="status" tabindex="-1" hidden>
+            <h2>Request sent!</h2>
+            <p>Thanks! We'll call you within 24 hours to confirm your time.</p>
+            <a href="index.html" class="btn btn-outline">Back to home</a>
+          </div>
+        </div>
+
+        <div class="booking-contact">
+          <p>Prefer to talk to us? <a href="tel:+18187664269">(818) 766-4269</a></p>
+          <a href="tel:+18187664269" class="btn btn-orange">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+            Call Us
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="images/logo-white.png" alt="Dog House Grooming logo" class="footer-logo" width="200" height="179" loading="lazy">
+      <div class="footer-info">
+        <p><a href="tel:+18187664269">(818) 766-4269</a> · Call to book</p>
+        <p>5744 Lankershim Blvd, North Hollywood, CA 91601</p>
+        <p>Monday – Saturday: Opens at 9:30 AM · Sunday: Closed</p>
+        <p class="footer-note">Afternoon hours vary. Please call ahead if visiting after 3 PM.</p>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Dog House Grooming</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
